@@ -1,0 +1,36 @@
+{
+  "id": "1570189089351933992-1794432846127",
+  "status": "accepted",
+  "gameNick": "M0NL0RD",
+  "gameId": "96639260",
+  "clan": "85cm (╖85cm╖)",
+  "form": {
+    "gameId": "96639260",
+    "name": "ааа",
+    "age": 24,
+    "specializations": [
+      "Танкист"
+    ],
+    "regiment": "85mm"
+  },
+  "applicant": {
+    "id": "788438229912649768",
+    "tag": "bekud"
+  },
+  "officer": {
+    "id": "321575032453201920",
+    "tag": "digrizz"
+  },
+  "reason": null,
+  "guildId": "1320570304015110214",
+  "guildName": "Бекут",
+  "channelId": "1570189089351933992",
+  "channelName": "85mm｜m0nl0rd",
+  "transcriptId": "fff38e6dbfe31fff-mwcmzh76",
+  "transcriptUrl": "https://c2c66888458522.lhr.life/transcript/fff38e6dbfe31fff-mwcmzh76",
+  "createdAt": 1794432651237,
+  "decidedAt": 1794432846127,
+  "messages": 18,
+  "assignedRoleId": "1377343217846059118",
+  "roleError": null
+}

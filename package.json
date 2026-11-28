@@ -6,25 +6,32 @@
   "main": "bot.js",
   "scripts": {
     "start": "node bot.js",
-    "dev": "nodemon bot.js"
+    "dev": "nodemon bot.js",
+    "test:replay-auto": "node scripts/test-replay-auto.mjs",
+    "test:replay-image": "node scripts/test-replay-image.mjs",
+    "wt-cookie:login": "node scripts/refresh-wt-cookie.mjs --login",
+    "wt-cookie:refresh": "node scripts/refresh-wt-cookie.mjs --refresh"
   },
   "dependencies": {
+    "@discordjs/voice": "^0.16.1",
+    "@napi-rs/canvas": "^1.1.0",
+    "axios": "^1.6.2",
+    "cheerio": "^1.0.0-rc.12",
     "discord.js": "^14.14.1",
+    "dotenv": "^18.0.4",
     "express": "^4.18.2",
     "express-session": "^1.17.3",
-    "axios": "^1.6.2",
-    "@discordjs/voice": "^0.16.0",
-    "libsodium-wrappers": "^0.7.13",
+    "ffmpeg-static": "^5.3.0",
+    "fzstd": "^0.1.1",
+    "libsodium-wrappers": "^0.7.16",
     "opusscript": "^0.0.8",
-    "ffmpeg-static": "^5.2.0"
+    "ws": "^8.18.3"
   },
   "devDependencies": {
-    "nodemon": "^3.0.2"
+    "nodemon": "^3.0.2",
+    "playwright": "^1.53.0"
   },
   "engines": {
     "node": ">=18.0.0"
   }
 }
-
-
-

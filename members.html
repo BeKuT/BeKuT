@@ -1,0 +1,1653 @@
+﻿<!DOCTYPE html>
+<html lang="ru" data-appearance="manual">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#070506">
+    <meta name="color-scheme" content="only dark">
+    <meta name="robots" content="noindex, nofollow">
+    <title>85squadron — Личный кабинет</title>
+    <meta name="description" content="Личный кабинет участника 85squadron: статус, роли и история заявок.">
+
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=20261130b">
+    <link rel="shortcut icon" href="/favicon.ico?v=20261130b">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261130b">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=Unbounded:wght@500..900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #070506;
+            --ink: #f6f1f1;
+            --muted: #a8a0a2;
+            --muted-2: #8b8183;
+            --red: #ff2d3f;
+            --red-rgb: 255, 45, 63;
+            --red-bright: #ff5a63;
+            --red-text: #ff9aa1;
+            --red-deep: #c40d1c;
+            --red-dark: #7f0712;
+            --red-soft: #ffe9eb;
+            --on-accent: #fff;
+            --line: rgba(255, 255, 255, 0.09);
+            --line-soft: rgba(255, 255, 255, 0.065);
+            --radius: 28px;
+            --radius-sm: 18px;
+            --font: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            --display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --ok: #4ee38d;
+            --ok-rgb: 78, 227, 141;
+            --warn: #ffc352;
+            --warn-rgb: 255, 195, 82;
+            --bad: #ff6b6b;
+            --bad-rgb: 255, 107, 107;
+        }
+
+        * { box-sizing: border-box; }
+        html {
+            color-scheme: only dark;
+            background: var(--bg);
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(var(--red-rgb), 0.28) transparent;
+        }
+        html.lock { overflow: hidden; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--ink);
+            font-family: var(--font);
+            font-size: 16px;
+            line-height: 1.55;
+            background: transparent;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        img, svg { max-width: 100%; }
+        a { color: var(--red-text); }
+        a:hover { color: color-mix(in srgb, var(--red) 28%, #fff); }
+        button { font-family: inherit; }
+        :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 10px; }
+        ::selection { background: rgba(var(--red-rgb), 0.35); color: #fff; }
+
+        *::-webkit-scrollbar { width: 8px; height: 8px; }
+        *::-webkit-scrollbar-track,
+        *::-webkit-scrollbar-corner { background: transparent; }
+        *::-webkit-scrollbar-thumb {
+            background: rgba(var(--red-rgb), 0.18);
+            border-radius: 999px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+        *::-webkit-scrollbar-thumb:hover { background-color: rgba(var(--red-rgb), 0.4); }
+        *::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+        @supports (-moz-appearance: none) {
+            * { scrollbar-width: thin; scrollbar-color: rgba(var(--red-rgb), 0.28) transparent; }
+        }
+
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            background: #060405;
+            pointer-events: none;
+            contain: strict;
+        }
+        .blob { position: absolute; border-radius: 50%; will-change: transform; }
+        .b1 {
+            width: 96vmax; height: 96vmax; left: -44vmax; top: -50vmax;
+            background: radial-gradient(closest-side, rgba(var(--red-rgb), 0.46), rgba(var(--red-rgb), 0.16) 52%, rgba(0, 0, 0, 0));
+            animation: d1 42s ease-in-out infinite alternate;
+        }
+        .b2 {
+            width: 82vmax; height: 82vmax; left: 22vw; top: -54vmax;
+            background: radial-gradient(closest-side, rgba(var(--red-rgb), 0.3), rgba(var(--red-rgb), 0.12) 52%, rgba(0, 0, 0, 0));
+            animation: d2 50s ease-in-out infinite alternate;
+        }
+        .b3 {
+            width: 78vmax; height: 78vmax; right: -40vmax; top: 24vh;
+            background: radial-gradient(closest-side, rgba(var(--red-rgb), 0.34), rgba(var(--red-rgb), 0.12) 52%, rgba(0, 0, 0, 0));
+            animation: d3 46s ease-in-out infinite alternate;
+        }
+        .b4 {
+            width: 92vmax; height: 92vmax; left: -32vmax; bottom: -64vmax;
+            background: radial-gradient(closest-side, rgba(var(--red-rgb), 0.36), rgba(var(--red-rgb), 0.12) 52%, rgba(0, 0, 0, 0));
+            animation: d4 54s ease-in-out infinite alternate;
+        }
+        .bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(120% 90% at 55% 52%, transparent 34%, rgba(0, 0, 0, 0.62) 100%);
+        }
+        @keyframes d1 { to { transform: translate3d(4vw, 3vh, 0) scale(1.06); } }
+        @keyframes d2 { to { transform: translate3d(-5vw, 4vh, 0) scale(1.08); } }
+        @keyframes d3 { to { transform: translate3d(-4vw, -3vh, 0) scale(1.05); } }
+        @keyframes d4 { to { transform: translate3d(5vw, -4vh, 0) scale(1.06); } }
+        .grain {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.075;
+            background-size: 180px 180px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+        @media (min-resolution: 2dppx) { .grain { opacity: 0.09; background-size: 140px 140px; } }
+        @media (prefers-reduced-motion: reduce) { .blob { animation: none !important; } }
+
+        .wrap {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 clamp(16px, 4vw, 32px);
+        }
+        .section { padding-bottom: clamp(48px, 7vw, 88px); }
+        section[id] { scroll-margin-top: 92px; }
+        .druk {
+            font-family: var(--display);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.005em;
+        }
+        .muted { color: var(--muted); }
+
+        .glass {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            isolation: isolate;
+            border: 1px solid var(--line);
+            background:
+                radial-gradient(120% 120% at 100% 0%, rgba(var(--red-rgb), 0.16), transparent 46%),
+                linear-gradient(162deg, rgba(44, 12, 16, 0.9) 0%, rgba(12, 8, 9, 0.95) 38%, rgba(9, 6, 7, 0.97) 70%, rgba(34, 6, 11, 0.9) 100%);
+            background-clip: padding-box;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 22px 54px rgba(0, 0, 0, 0.52);
+        }
+        .soft {
+            position: relative;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: 1px solid var(--line-soft);
+            background: linear-gradient(180deg, rgba(30, 21, 23, 0.92), rgba(13, 10, 11, 0.95));
+            background-clip: padding-box;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 26px rgba(0, 0, 0, 0.34);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #ffeef0 0%, #ffc9ce 100%);
+            color: #1c0508;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 11.5px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            align-self: flex-start;
+        }
+        .pulse {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--red);
+            box-shadow: 0 0 0 0 rgba(var(--red-rgb), 0.55);
+            animation: pulse 2.1s ease-out infinite;
+            flex: none;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(var(--red-rgb), 0.55); }
+            70% { box-shadow: 0 0 0 8px rgba(var(--red-rgb), 0); }
+            100% { box-shadow: 0 0 0 0 rgba(var(--red-rgb), 0); }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 50px;
+            padding: 0 24px;
+            border-radius: 15px;
+            font-weight: 800;
+            font-size: 15.5px;
+            text-decoration: none;
+            border: 0;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.14s ease, filter 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(180deg, var(--red-bright) 0%, var(--red-deep) 100%);
+            color: #fff;
+            box-shadow: 0 12px 30px rgba(var(--red-rgb), 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+        }
+        .btn-primary:hover {
+            color: #fff;
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+            box-shadow: 0 16px 38px rgba(var(--red-rgb), 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+        }
+        .btn-ghost {
+            background: rgba(22, 16, 18, 0.94);
+            background-clip: padding-box;
+            color: var(--red-soft);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+        }
+        .btn-ghost:hover {
+            color: #fff;
+            background: rgba(34, 22, 25, 0.97);
+            border-color: rgba(var(--red-rgb), 0.42);
+        }
+        .btn:active { transform: scale(0.975); }
+        .btn-sm { min-height: 42px; padding: 0 16px; font-size: 13.5px; border-radius: 12px; }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            background: rgba(32, 20, 22, 0.9);
+            color: #e6dcdd;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .chip-live {
+            background: color-mix(in srgb, var(--red) 12%, #140a0c);
+            color: var(--red-text);
+            border-color: rgba(var(--red-rgb), 0.34);
+        }
+        .chip-red {
+            background: rgba(var(--red-rgb), 0.12);
+            color: var(--red-text);
+            border-color: rgba(var(--red-rgb), 0.3);
+        }
+        .chip-officer {
+            background: rgba(var(--warn-rgb), 0.1);
+            color: #ffd18a;
+            border-color: rgba(var(--warn-rgb), 0.28);
+        }
+        .chip-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex: none;
+            background: currentColor;
+        }
+
+        .top {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            padding: 14px 0 22px;
+            margin-bottom: -10px;
+            background: linear-gradient(180deg, rgba(7, 5, 6, 0.9), rgba(7, 5, 6, 0.55) 60%, rgba(7, 5, 6, 0));
+        }
+        .top::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent);
+            mask-image: linear-gradient(180deg, #000 45%, transparent);
+        }
+        .top.scrolled { background: linear-gradient(180deg, rgba(7, 5, 6, 0.96), rgba(7, 5, 6, 0.72) 70%, rgba(7, 5, 6, 0)); }
+        .top-inner { display: flex; align-items: center; gap: 20px; }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: #fff;
+            flex: none;
+        }
+        .brand:hover { color: #fff; }
+        .mark {
+            width: 40px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: -0.04em;
+            color: #fff;
+            background: linear-gradient(180deg, var(--red-bright) 0%, var(--red-deep) 72%, var(--red-dark) 100%);
+            clip-path: polygon(50% 0, 100% 16%, 100% 64%, 50% 100%, 0 64%, 0 16%);
+            filter: drop-shadow(0 7px 18px rgba(var(--red-rgb), 0.38));
+            flex: none;
+        }
+        .brand-word { font-size: 17px; letter-spacing: 0.04em; line-height: 1; }
+        @media (max-width: 420px) { .brand-word { font-size: 14px; } }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: auto;
+            flex: 1 1 auto;
+            min-width: 0;
+            justify-content: flex-end;
+        }
+        .nav a {
+            color: #cdc5c7;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14.5px;
+            padding: 10px 13px;
+            border-radius: 12px;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
+        .top-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+        .appearance-link { width: 40px; padding: 0; justify-content: center; }
+        .appearance-link svg { width: 18px; height: 18px; }
+
+        .auth-slot { display: flex; align-items: center; min-width: 0; }
+        .auth-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 38px;
+            padding: 0 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(24, 16, 18, 0.76);
+            color: #e6dcdd;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .auth-link:hover { color: #fff; border-color: rgba(var(--red-rgb), 0.42); background: rgba(34, 22, 25, 0.9); }
+        .auth-user {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            max-width: 200px;
+            padding: 4px 13px 4px 4px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(24, 16, 18, 0.76);
+            color: #fff;
+            text-decoration: none;
+        }
+        .auth-user:hover { color: #fff; border-color: rgba(var(--red-rgb), 0.42); }
+        .auth-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex: none;
+            background: #2a1a1d;
+        }
+        .auth-name {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 13.5px;
+            font-weight: 700;
+        }
+
+        .burger {
+            display: none;
+            align-content: center;
+            justify-items: center;
+            gap: 5px;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(24, 16, 18, 0.94);
+            cursor: pointer;
+            flex: none;
+        }
+        .burger span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--ink);
+            transition: transform 0.25s ease, opacity 0.2s ease;
+        }
+        .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+        .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .scrim,
+        .drawer { display: none; }
+        @media (max-width: 1040px) {
+            .nav { display: none; }
+            .burger { display: grid; }
+            .scrim {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 70;
+                background: rgba(0, 0, 0, 0.58);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.25s ease;
+            }
+            .scrim.is-open { opacity: 1; pointer-events: auto; }
+            .drawer {
+                display: flex;
+                flex-direction: column;
+                gap: 18px;
+                position: fixed;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 80;
+                width: min(340px, 88vw);
+                padding: calc(18px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));
+                background: linear-gradient(180deg, #150b0e, #080606);
+                border-left: 1px solid rgba(255, 255, 255, 0.08);
+                box-shadow: -22px 0 54px rgba(0, 0, 0, 0.62);
+                transform: translateX(105%);
+                visibility: hidden;
+                transition: transform 0.32s var(--ease), visibility 0s 0.32s;
+                overflow-y: auto;
+            }
+            .drawer.is-open { transform: none; visibility: visible; transition: transform 0.32s var(--ease); }
+            .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+            .drawer-x {
+                width: 44px;
+                height: 44px;
+                padding: 0;
+                border-radius: 12px;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                background: rgba(255, 255, 255, 0.04);
+                color: var(--ink);
+                font-size: 24px;
+                line-height: 1;
+                cursor: pointer;
+            }
+            .drawer-nav { display: flex; flex-direction: column; gap: 4px; }
+            .drawer-nav a {
+                display: flex;
+                align-items: center;
+                min-height: 50px;
+                padding: 0 16px;
+                border-radius: 14px;
+                color: #cdc5c7;
+                text-decoration: none;
+                font-weight: 700;
+                font-size: 16px;
+            }
+            .drawer-nav a:hover { background: rgba(var(--red-rgb), 0.1); color: #fff; }
+            .drawer .btn { width: 100%; }
+            .drawer-note { margin: auto 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); color: var(--muted-2); font-size: 12.5px; line-height: 1.55; }
+        }
+        @media (max-width: 1180px) {
+            .auth-name { display: none; }
+            .auth-user { padding-right: 4px; }
+        }
+        @media (max-width: 640px) {
+            .top-site { display: none; }
+        }
+        @media (max-width: 560px) {
+            .auth-logout { display: none; }
+        }
+
+        /* ── Кабинет ── */
+        .cab-hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+            gap: clamp(26px, 4vw, 48px);
+            align-items: center;
+            padding-top: clamp(22px, 4vw, 48px);
+        }
+        .cab-copy { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; min-width: 0; }
+        .cab-copy h1 {
+            margin: 0;
+            line-height: 0.92;
+            font-size: clamp(48px, 7vw, 92px);
+            letter-spacing: -0.035em;
+            background: linear-gradient(180deg, #fff 30%, #ffd2d7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .cab-copy h1 span {
+            background: linear-gradient(180deg, color-mix(in srgb, var(--red) 58%, #fff) 0%, var(--red) 62%, var(--red-dark) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .cab-lead { margin: 0; color: var(--muted); font-size: 16.5px; max-width: 540px; }
+
+        .identity {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            padding: 14px 16px;
+        }
+        .avatar-wrap {
+            position: relative;
+            width: 68px;
+            height: 68px;
+            flex: none;
+        }
+        .avatar-xl {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            background: #2a1a1d;
+            border: 2px solid rgba(var(--red-rgb), 0.45);
+            box-shadow: 0 0 0 4px rgba(var(--red-rgb), 0.1);
+        }
+        .avatar-fallback {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: linear-gradient(180deg, var(--red-bright), var(--red-dark));
+            color: #fff;
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: 22px;
+            border: 2px solid rgba(var(--red-rgb), 0.45);
+        }
+        .identity-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .identity-name {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .identity-tag { color: var(--muted); font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .identity-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+        .status-panel { padding: clamp(20px, 3vw, 30px); display: flex; flex-direction: column; gap: 20px; }
+        .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .panel-title { font-size: 12.5px; letter-spacing: 0.1em; color: var(--red-soft); }
+        .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .stat { padding: 14px 15px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+        .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+        .stat-value {
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: clamp(15px, 2.05vw, 24px);
+            line-height: 1.16;
+            overflow-wrap: anywhere;
+        }
+        .stat-hint { font-size: 12px; color: var(--muted-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .roles-block { display: flex; flex-direction: column; gap: 9px; }
+        .roles-label { font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .role-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #e6dcdd;
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            background: rgba(32, 20, 22, 0.9);
+            max-width: 100%;
+        }
+        .role-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .role-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: #8b8183; }
+
+        .section-head { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; margin-bottom: clamp(22px, 3vw, 34px); }
+        .section-head h2 {
+            margin: 0;
+            font-size: clamp(28px, 3.8vw, 46px);
+            line-height: 1.04;
+        }
+        .section-head h2 span { color: var(--red); }
+        .section-head p { margin: 0; color: var(--muted); max-width: 660px; font-size: 15.5px; }
+
+        .apps-panel { padding: clamp(18px, 3vw, 28px); }
+        .apps-list { display: flex; flex-direction: column; }
+        .app-row {
+            display: grid;
+            grid-template-columns: 150px minmax(0, 1fr) auto;
+            gap: 14px;
+            align-items: center;
+            padding: 15px 2px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .app-row:first-child { border-top: 0; padding-top: 2px; }
+        .app-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .app-main b { font-size: 15px; }
+        .app-main span { color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+        .app-link { font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+        .app-link:hover { text-decoration: underline; }
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+            width: fit-content;
+        }
+        .status i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+        .st-ok { color: #9cf5bc; background: rgba(var(--ok-rgb), 0.1); border: 1px solid rgba(var(--ok-rgb), 0.3); }
+        .st-bad { color: #ffb0b0; background: rgba(var(--bad-rgb), 0.1); border: 1px solid rgba(var(--bad-rgb), 0.3); }
+        .st-warn { color: #ffd18a; background: rgba(var(--warn-rgb), 0.1); border: 1px solid rgba(var(--warn-rgb), 0.28); }
+        .st-wait { color: var(--red-text); background: rgba(var(--red-rgb), 0.12); border: 1px solid rgba(var(--red-rgb), 0.32); }
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 22px 20px;
+            color: var(--muted);
+            font-size: 14.5px;
+        }
+        .empty-state b { color: var(--ink); font-size: 16px; }
+
+        .grid-2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+        .access-card { padding: clamp(22px, 3vw, 30px); display: flex; flex-direction: column; gap: 15px; }
+        .access-card h3 { margin: 0; font-size: 18px; }
+        .access-card p { margin: 0; color: var(--muted); font-size: 14px; }
+        .access-links { display: flex; flex-direction: column; gap: 4px; }
+        .access-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 13px;
+            border-radius: 12px;
+            color: #e6dcdd;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14.5px;
+            border: 1px solid transparent;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+        .access-link:hover {
+            color: #fff;
+            background: rgba(var(--red-rgb), 0.08);
+            border-color: rgba(var(--red-rgb), 0.2);
+        }
+        .access-link svg { flex: none; color: var(--red-text); }
+        .server-row { display: flex; align-items: center; gap: 12px; padding: 12px 13px; }
+        .server-icon { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; background: #2a1a1d; flex: none; }
+        .server-text { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+        .server-text b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .server-text span { color: var(--muted); font-size: 12.5px; }
+        .account-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 13.5px; }
+        .account-row:first-of-type { border-top: 0; }
+        .account-row span { color: var(--muted); }
+        .account-row b { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; }
+        .account-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+
+        .gate { padding: clamp(28px, 5vw, 56px); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+        .gate h2 { margin: 0; font-size: clamp(28px, 4vw, 46px); line-height: 1.04; }
+        .gate h2 span { color: var(--red); }
+        .gate p { margin: 0; color: var(--muted); max-width: 620px; }
+        .gate-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+        .gate-id { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 420px; padding: 12px 14px; }
+        .gate-id .avatar-xl { width: 46px; height: 46px; }
+        .gate-id .avatar-wrap { width: 46px; height: 46px; }
+
+        .error-panel { padding: clamp(28px, 5vw, 52px); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+        .error-panel h2 { margin: 0; font-size: clamp(26px, 3.6vw, 40px); }
+        .error-panel p { margin: 0; color: var(--muted); max-width: 520px; }
+
+        .skeleton {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+        }
+        .skeleton::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            transform: translateX(-100%);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+            animation: shimmer 1.6s infinite;
+        }
+        @keyframes shimmer { to { transform: translateX(100%); } }
+        .sk-avatar { width: 68px; height: 68px; border-radius: 50%; flex: none; }
+        .sk-line { height: 14px; width: 100%; }
+        .sk-line.short { width: 55%; }
+        .sk-line.title { height: 22px; width: 42%; }
+        .sk-stat { height: 78px; border-radius: 14px; }
+
+        /* ── Кабинет 2.0: компактный профиль + двухколоночная сетка ── */
+        .cab-top { padding-top: clamp(14px, 2.2vw, 26px); padding-bottom: clamp(12px, 1.8vw, 20px); }
+        .cab-profile {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+            gap: clamp(18px, 2.6vw, 34px);
+            padding: clamp(20px, 3vw, 32px);
+            align-items: start;
+        }
+        .cab-profile-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; align-items: flex-start; }
+        .cab-title { margin: 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1; letter-spacing: -0.02em; }
+        .cab-title span { color: var(--red); }
+        .cab-status {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 0;
+            padding-left: clamp(0px, 2vw, 26px);
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .cab-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+            gap: clamp(16px, 2.4vw, 24px);
+            align-items: start;
+            padding-top: clamp(22px, 3vw, 34px);
+        }
+        .cab-main { display: flex; flex-direction: column; min-width: 0; }
+        .cab-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; position: sticky; top: 88px; }
+        .side-title { margin: 0 0 2px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+        .side-title span { color: var(--red); }
+        .apps-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            padding-bottom: 14px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .apps-summary .chip b { color: #fff; }
+        .identity-chips a.chip { text-decoration: none; }
+        .identity-chips a.chip:hover { border-color: rgba(var(--red-rgb), 0.5); color: #fff; }
+        .cab-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 12.5px; }
+        .cab-meta span { display: inline-flex; align-items: baseline; gap: 6px; padding-right: 16px; border-right: 1px solid rgba(255, 255, 255, 0.09); }
+        .cab-meta span:last-child { border-right: 0; padding-right: 0; }
+        .cab-meta b { color: var(--ink); font-size: 14px; }
+        @media (max-width: 980px) {
+            .cab-profile { grid-template-columns: 1fr; }
+            .cab-status {
+                padding-left: 0;
+                padding-top: 16px;
+                border-left: 0;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+            }
+            .cab-grid { grid-template-columns: 1fr; }
+            .cab-side { position: static; }
+        }
+
+        [hidden] { display: none !important; }
+
+        footer {
+            margin-top: clamp(24px, 4vw, 40px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: clamp(34px, 5vw, 56px) 0 28px;
+            color: var(--muted);
+            font-size: 14px;
+            background: linear-gradient(180deg, transparent, rgba(var(--red-rgb), 0.035));
+        }
+        .foot-grid {
+            display: grid;
+            gap: 30px;
+            grid-template-columns: 1.25fr repeat(3, minmax(0, 0.7fr));
+            margin-bottom: 32px;
+        }
+        .foot-brand { display: flex; flex-direction: column; gap: 12px; }
+        .foot-brand p { margin: 0; max-width: 320px; line-height: 1.6; color: var(--muted-2); }
+        .foot-col h4 {
+            margin: 0 0 14px;
+            color: #fff;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+        }
+        .foot-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+        .foot-col a { color: #a8a0a2; text-decoration: none; font-size: 14px; transition: color 0.2s ease; }
+        .foot-col a:hover { color: #fff; }
+        .foot-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding-top: 22px;
+            font-size: 12.5px;
+            color: #7d7375;
+        }
+        @media (max-width: 800px) {
+            .foot-grid { grid-template-columns: 1fr 1fr; }
+            .foot-brand { grid-column: 1 / -1; }
+        }
+        @media (max-width: 460px) {
+            .foot-grid { grid-template-columns: 1fr; }
+        }
+
+        @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+        @media (prefers-reduced-motion: no-preference) {
+            .cab-copy > *, .status-panel { animation: rise 0.8s var(--ease) both; }
+            .cab-copy > *:nth-child(2) { animation-delay: 0.06s; }
+            .cab-copy > *:nth-child(3) { animation-delay: 0.12s; }
+            .cab-copy > *:nth-child(4) { animation-delay: 0.18s; }
+            .status-panel { animation-delay: 0.12s; }
+
+            .rv {
+                opacity: 0;
+                transform: translateY(16px);
+                transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+                transition-delay: var(--d, 0ms);
+            }
+            .rv.in { opacity: 1; transform: none; }
+            .access-card { transition: transform 0.35s var(--ease), border-color 0.3s ease, box-shadow 0.35s ease; }
+            .access-card:hover {
+                transform: translateY(-3px);
+                border-color: rgba(var(--red-rgb), 0.26);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 40px rgba(0, 0, 0, 0.46);
+            }
+        }
+
+        @media (max-width: 960px) {
+            .cab-hero { grid-template-columns: 1fr; }
+            .status-panel { max-width: 640px; }
+        }
+        @media (max-width: 680px) {
+            .app-row { grid-template-columns: 1fr; gap: 8px; align-items: flex-start; }
+            .app-link { justify-self: start; }
+            .cab-copy h1 { font-size: clamp(44px, 12vw, 68px); }
+        }
+        @media (max-width: 420px) {
+            .identity { align-items: flex-start; }
+            .avatar-wrap, .avatar-xl { width: 56px; height: 56px; }
+        }
+    </style>
+    <script src="/assets/site-i18n-dicts.js?v=20261129j"></script>
+    <script src="/assets/site-i18n.js?v=20261129j"></script>
+    <script src="/assets/appearance.js?v=20261129a"></script>
+</head>
+<body>
+    <div class="bg" aria-hidden="true">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+        <span class="blob b3"></span>
+        <span class="blob b4"></span>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="top" id="top">
+        <div class="wrap top-inner">
+            <a class="brand" href="/" aria-label="85squadron — на главную">
+                <span class="mark" aria-hidden="true">85</span>
+                <span class="brand-word druk">85SQUADRON</span>
+            </a>
+
+            <nav class="nav" aria-label="Разделы кабинета">
+                <a href="#overview">Обзор</a>
+                <a href="#applications">Заявки</a>
+                <a href="#access">Доступ</a>
+                <a id="linkDashboard" href="/dashboard">Панель управления</a>
+            </nav>
+
+            <div class="top-actions">
+                <div class="auth-slot" id="topUser"></div>
+                <button type="button" class="auth-link appearance-link" id="membersAppearance" aria-label="Цвет и фон" title="Цвет и фон">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.96 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+                </button>
+                <a class="auth-link auth-logout" href="/auth/logout">Выйти</a>
+                <a class="btn btn-ghost btn-sm top-site" href="/">На сайт</a>
+                <button type="button" class="burger" id="burger" aria-label="Открыть меню" aria-controls="drawer" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="scrim" id="scrim"></div>
+    <aside class="drawer" id="drawer" aria-label="Мобильное меню" aria-hidden="true">
+        <div class="drawer-head">
+            <span class="brand">
+                <span class="mark" aria-hidden="true">85</span>
+                <span class="brand-word druk">85SQUADRON</span>
+            </span>
+            <button type="button" class="drawer-x" id="drawerClose" aria-label="Закрыть меню">&times;</button>
+        </div>
+        <nav class="drawer-nav" aria-label="Разделы кабинета">
+            <a href="#overview">Обзор</a>
+            <a href="#applications">Заявки</a>
+            <a href="#access">Доступ</a>
+            <a href="/dashboard">Панель управления</a>
+            <a href="/">На главную</a>
+            <a href="https://discord.gg/7Ynj5DxDT" target="_blank" rel="noopener">Discord полка</a>
+            <a href="/auth/logout">Выйти</a>
+        </nav>
+        <p class="drawer-note">Кабинет показывает только данные вашего Discord-аккаунта и составов 85mm / 85cm.</p>
+    </aside>
+
+    <main>
+        <section class="wrap section cab-top" id="overview" aria-labelledby="cab-title">
+            <div class="glass cab-profile">
+                <div class="cab-profile-main">
+                    <span class="pill"><span class="pulse" aria-hidden="true"></span> Личный кабинет</span>
+                    <h1 class="druk cab-title" id="cab-title">Кабинет <span>85SQUADRON</span></h1>
+                    <p class="cab-lead">Состав, статус, роли и история заявок — всё, что бот знает о вашем аккаунте.</p>
+
+                    <div class="identity soft" id="identity">
+                        <div class="avatar-wrap">
+                            <img class="avatar-xl" id="userAvatar" alt="" width="68" height="68" hidden>
+                            <span class="avatar-fallback" id="userFallback" aria-hidden="true">85</span>
+                        </div>
+                        <div class="identity-text">
+                            <span class="identity-name" id="userName">Загрузка…</span>
+                            <span class="identity-tag" id="userTag">Discord</span>
+                            <div class="identity-chips" id="identityChips"></div>
+                        </div>
+                    </div>
+
+                    <div class="cab-meta" id="cabMeta" hidden>
+                        <span>Сервер <b id="metaGuild">—</b></span>
+                        <span>Участников <b id="metaMembers">—</b></span>
+                        <span>Заявок <b id="metaApps">0</b></span>
+                    </div>
+                </div>
+
+                <aside class="cab-status" aria-label="Статус в полку">
+                    <div class="panel-head">
+                        <span class="druk panel-title">Статус в полку</span>
+                        <span class="chip chip-live" id="statusChip"><span class="pulse" aria-hidden="true"></span> Проверка</span>
+                    </div>
+
+                    <div class="stat-grid">
+                        <div class="soft stat">
+                            <span class="stat-label">Состав</span>
+                            <span class="stat-value" id="statRegiment">—</span>
+                            <span class="stat-hint" id="statRegimentHint">полк</span>
+                        </div>
+                        <div class="soft stat">
+                            <span class="stat-label">Статус</span>
+                            <span class="stat-value" id="statRole">—</span>
+                            <span class="stat-hint" id="statRoleHint">состав полка</span>
+                        </div>
+                        <div class="soft stat">
+                            <span class="stat-label">В Discord с</span>
+                            <span class="stat-value" id="statJoined">—</span>
+                            <span class="stat-hint">на сервере полка</span>
+                        </div>
+                        <div class="soft stat">
+                            <span class="stat-label">Заявок</span>
+                            <span class="stat-value" id="statApps">0</span>
+                            <span class="stat-hint">за всё время</span>
+                        </div>
+                    </div>
+
+                    <div class="roles-block">
+                        <span class="roles-label">Роли</span>
+                        <div class="chips" id="rolesList">
+                            <span class="role-chip"><span class="role-dot"></span><span>Загрузка…</span></span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <div class="wrap" id="loading" aria-live="polite">
+            <div class="glass apps-panel">
+                <div class="identity" style="padding:0 0 18px; border-bottom:1px solid rgba(255,255,255,.07)">
+                    <span class="skeleton sk-avatar"></span>
+                    <div class="identity-text" style="flex:1; gap:8px">
+                        <span class="skeleton sk-line title"></span>
+                        <span class="skeleton sk-line short"></span>
+                    </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;padding-top:18px">
+                    <span class="skeleton sk-line"></span>
+                    <span class="skeleton sk-line"></span>
+                    <span class="skeleton sk-line short"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="wrap" id="gate" hidden>
+            <div class="glass gate rv">
+                <span class="pill">Доступ</span>
+                <h2 class="druk">Вы вошли, но ещё <span>не в полке</span></h2>
+                <p>Кабинет открывается участникам Discord-сервера 85squadron. Зайдите на сервер, подтвердите аккаунт и подайте заявку — после принятия здесь появятся статус, роли и история.</p>
+                <div class="soft gate-id">
+                    <div class="avatar-wrap">
+                        <img class="avatar-xl" id="gateAvatar" alt="" width="46" height="46" hidden>
+                        <span class="avatar-fallback" id="gateFallback" aria-hidden="true">85</span>
+                    </div>
+                    <div class="identity-text">
+                        <span class="identity-name" id="gateName">Discord</span>
+                        <span class="identity-tag" id="gateTag">аккаунт подтверждён</span>
+                    </div>
+                </div>
+                <div class="gate-actions">
+                    <a class="btn btn-primary" id="gateInvite" href="https://discord.gg/7Ynj5DxDT" target="_blank" rel="noopener">
+                        Вступить в Discord
+                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                    </a>
+                    <a class="btn btn-ghost" href="/">Вернуться на сайт</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="cabinet" hidden>
+            <div class="wrap cab-grid">
+                <section class="cab-main" id="applications" aria-labelledby="apps-title">
+                    <div class="section-head rv">
+                        <span class="pill">История</span>
+                        <h2 class="druk" id="apps-title">Мои <span>заявки</span></h2>
+                        <p>Решения офицеров и заявки, которые ещё рассматриваются. Ссылки ведут в Discord или к транскрипту.</p>
+                    </div>
+                    <div class="glass apps-panel rv">
+                        <div class="apps-summary" id="appsSummary" hidden></div>
+                        <div class="apps-list" id="appsList">
+                            <div class="empty-state"><b>Загрузка…</b><span>Подтягиваем историю заявок.</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="cab-side" id="access" aria-labelledby="access-title">
+                    <h2 class="side-title druk" id="access-title">Сервер и <span>аккаунт</span></h2>
+
+                    <article class="glass access-card rv">
+                        <div class="soft server-row">
+                            <img class="server-icon" id="guildIcon" alt="" width="42" height="42" hidden>
+                            <span class="server-icon" id="guildFallback" aria-hidden="true" style="display:grid;place-items:center;font-family:var(--display);font-weight:800;color:var(--red-text)">85</span>
+                            <div class="server-text">
+                                <b id="guildName">85squadron</b>
+                                <span><span id="guildMembers">—</span> участников</span>
+                            </div>
+                        </div>
+                        <div class="access-links">
+                            <a class="access-link" id="linkTickets" href="https://discord.gg/7Ynj5DxDT" target="_blank" rel="noopener">
+                                Канал заявок
+                                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                            </a>
+                            <a class="access-link" href="https://discord.gg/7Ynj5DxDT" target="_blank" rel="noopener">
+                                Discord полка
+                                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                            </a>
+                            <a class="access-link" id="linkPanel" href="/dashboard" hidden>
+                                Панель управления
+                                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                            </a>
+                            <a class="access-link" href="/">
+                                На главную сайта
+                                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="glass access-card rv" style="--d:70ms">
+                        <h3>Аккаунт</h3>
+                        <div>
+                            <div class="account-row"><span>Discord</span><b id="accountName">—</b></div>
+                            <div class="account-row"><span>ID</span><b id="accountId">—</b></div>
+                            <div class="account-row"><span>Состав</span><b id="accountRegiment">—</b></div>
+                            <div class="account-row"><span>Ролей</span><b id="accountRoles">—</b></div>
+                        </div>
+                        <div class="account-actions">
+                            <a class="btn btn-ghost btn-sm" href="/auth/logout">Выйти из аккаунта</a>
+                        </div>
+                    </article>
+                </aside>
+            </div>
+        </div>
+
+        <div class="wrap" id="errorState" hidden>
+            <div class="glass error-panel">
+                <span class="pill">Ошибка</span>
+                <h2 class="druk">Кабинет не загрузился</h2>
+                <p id="errorText">Discord не ответил вовремя. Попробуйте обновить страницу или войти заново.</p>
+                <div class="gate-actions">
+                    <button class="btn btn-primary" type="button" id="retryBtn">Попробовать снова</button>
+                    <a class="btn btn-ghost" href="/auth/logout">Войти заново</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="foot-grid">
+                <div class="foot-brand">
+                    <span class="brand">
+                        <span class="mark" aria-hidden="true">85</span>
+                        <span class="brand-word druk">85SQUADRON</span>
+                    </span>
+                    <p>Полк War Thunder. Полковые бои, два состава и люди, с которыми хочется играть снова.</p>
+                </div>
+
+                <div class="foot-col">
+                    <h4>Кабинет</h4>
+                    <ul>
+                        <li><a href="#overview">Обзор</a></li>
+                        <li><a href="#applications">Мои заявки</a></li>
+                        <li><a href="#access">Доступ</a></li>
+                    </ul>
+                </div>
+
+                <div class="foot-col">
+                    <h4>Полк</h4>
+                    <ul>
+                        <li><a href="/#about">О полке</a></li>
+                        <li><a href="/#requirements">Требования</a></li>
+                        <li><a href="/lineups">Составы</a></li>
+                        <li><a href="/#join">Как вступить</a></li>
+                    </ul>
+                </div>
+
+                <div class="foot-col">
+                    <h4>Связь</h4>
+                    <ul>
+                        <li><a href="https://discord.gg/7Ynj5DxDT" target="_blank" rel="noopener">Discord полка</a></li>
+                        <li><a href="/members">Личный кабинет</a></li>
+                        <li><a href="/auth/logout">Выйти</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="foot-bottom">
+                <span>85SQUADRON &bull; War Thunder &bull; личный кабинет</span>
+                <span>Не аффилировано с Gaijin Entertainment</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            const $ = (id) => document.getElementById(id);
+            const dateFmt = new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const dateTimeFmt = new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            const numberFmt = new Intl.NumberFormat('ru-RU');
+            const statusMap = {
+                accepted: { label: 'Принята', tone: 'st-ok' },
+                rejected: { label: 'Отклонена', tone: 'st-bad' },
+                next_season: { label: 'След. сезон', tone: 'st-warn' },
+                pending: { label: 'На рассмотрении', tone: 'st-wait' },
+            };
+
+            const header = $('top');
+            const burger = $('burger');
+            const drawer = $('drawer');
+            const scrim = $('scrim');
+            const drawerClose = $('drawerClose');
+
+            const onScroll = () => {
+                if (header) header.classList.toggle('scrolled', window.scrollY > 8);
+            };
+            onScroll();
+            window.addEventListener('scroll', onScroll, { passive: true });
+
+            const openDrawer = () => {
+                if (!drawer || !scrim || !burger) return;
+                drawer.classList.add('is-open');
+                scrim.classList.add('is-open');
+                burger.setAttribute('aria-expanded', 'true');
+                drawer.setAttribute('aria-hidden', 'false');
+                document.documentElement.classList.add('lock');
+            };
+            const closeDrawer = () => {
+                if (!drawer || !scrim || !burger) return;
+                drawer.classList.remove('is-open');
+                scrim.classList.remove('is-open');
+                burger.setAttribute('aria-expanded', 'false');
+                drawer.setAttribute('aria-hidden', 'true');
+                document.documentElement.classList.remove('lock');
+            };
+            burger?.addEventListener('click', () => {
+                if (drawer?.classList.contains('is-open')) closeDrawer();
+                else openDrawer();
+            });
+            scrim?.addEventListener('click', closeDrawer);
+            drawerClose?.addEventListener('click', closeDrawer);
+            drawer?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeDrawer));
+            $('membersAppearance')?.addEventListener('click', () => {
+                window.BekutAppearance?.openPanel();
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') closeDrawer();
+            });
+
+            const revealItems = document.querySelectorAll('.rv');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        entry.target.classList.add('in');
+                        observer.unobserve(entry.target);
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealItems.forEach((item) => observer.observe(item));
+            } else {
+                revealItems.forEach((item) => item.classList.add('in'));
+            }
+
+            const initials = (name) => {
+                const clean = String(name || '').trim();
+                if (!clean) return '85';
+                const parts = clean.replace(/[^\p{L}\p{N}\s_-]+/gu, '').split(/\s+/).filter(Boolean);
+                if (!parts.length) return '85';
+                if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+                return (parts[0][0] + parts[1][0]).toUpperCase();
+            };
+
+            const formatDate = (ms) => {
+                if (!ms) return '—';
+                const date = new Date(Number(ms));
+                if (Number.isNaN(date.getTime())) return '—';
+                return dateFmt.format(date);
+            };
+            const formatDateTime = (ms) => {
+                if (!ms) return '';
+                const date = new Date(Number(ms));
+                if (Number.isNaN(date.getTime())) return '';
+                return dateTimeFmt.format(date);
+            };
+
+            const avatarPair = (img, fallback, user) => {
+                const name = user?.displayName || user?.username || '85';
+                if (fallback) fallback.textContent = initials(name);
+                if (!img) return;
+                if (user?.avatarUrl) {
+                    img.src = user.avatarUrl;
+                    img.alt = name;
+                    img.hidden = false;
+                    if (fallback) fallback.hidden = true;
+                    img.addEventListener('error', () => {
+                        img.hidden = true;
+                        if (fallback) fallback.hidden = false;
+                    }, { once: true });
+                } else {
+                    img.hidden = true;
+                    if (fallback) fallback.hidden = false;
+                }
+            };
+
+            const setText = (id, text) => {
+                const el = $(id);
+                if (el) el.textContent = text;
+            };
+
+            const topUser = (user) => {
+                const slot = $('topUser');
+                if (!slot || !user) return;
+                const link = document.createElement('a');
+                link.className = 'auth-user';
+                link.href = '/members';
+                link.title = 'Личный кабинет';
+                link.setAttribute('aria-label', `Личный кабинет — ${user.displayName || user.username}`);
+
+                const img = document.createElement('img');
+                img.className = 'auth-avatar';
+                img.src = user.avatarUrl || '';
+                img.alt = '';
+                img.width = 32;
+                img.height = 32;
+                img.referrerPolicy = 'no-referrer';
+
+                const name = document.createElement('span');
+                name.className = 'auth-name';
+                name.textContent = user.displayName || user.username || 'Профиль';
+
+                link.append(img, name);
+                slot.replaceChildren(link);
+            };
+
+            const baseIdentity = (user) => {
+                avatarPair($('userAvatar'), $('userFallback'), user);
+                setText('userName', user.displayName || user.username || 'Участник');
+                setText('userTag', user.username ? `@${user.username}` : 'Discord');
+                topUser(user);
+            };
+
+            const renderRoles = (roles) => {
+                const box = $('rolesList');
+                if (!box) return;
+                box.replaceChildren();
+                if (!roles || !roles.length) {
+                    const chip = document.createElement('span');
+                    chip.className = 'role-chip';
+                    chip.textContent = 'Без ролей';
+                    box.append(chip);
+                    return;
+                }
+                const visible = roles.slice(0, 12);
+                for (const role of visible) {
+                    const chip = document.createElement('span');
+                    chip.className = 'role-chip';
+                    const dot = document.createElement('span');
+                    dot.className = 'role-dot';
+                    if (role.color) dot.style.background = role.color;
+                    const label = document.createElement('span');
+                    label.textContent = role.name;
+                    chip.append(dot, label);
+                    box.append(chip);
+                }
+                if (roles.length > visible.length) {
+                    const more = document.createElement('span');
+                    more.className = 'role-chip';
+                    more.textContent = `+${roles.length - visible.length}`;
+                    box.append(more);
+                }
+            };
+
+            const renderApplications = (data) => {
+                const list = $('appsList');
+                if (!list) return;
+                list.replaceChildren();
+
+                const rows = [
+                    ...(data.pendingTickets || []).map((item) => ({ ...item, status: 'pending' })),
+                    ...(data.applications || []),
+                ].sort((a, b) => (b.createdAt || b.decidedAt || 0) - (a.createdAt || a.decidedAt || 0));
+
+                // Сводка по статусам: сразу видно, сколько заявок и чем они закончились.
+                const summary = $('appsSummary');
+                if (summary) {
+                    summary.replaceChildren();
+                    if (rows.length) {
+                        const countBy = (status) => rows.filter(item => item.status === status).length;
+                        const chips = [
+                            ['Всего', Number(data.applicationsTotal) || rows.length],
+                            ['В ожидании', countBy('pending')],
+                            ['Принято', countBy('accepted')],
+                            ['Отклонено', countBy('rejected')],
+                            ['След. сезон', countBy('next_season')],
+                        ];
+                        for (const [label, value] of chips) {
+                            if (!value) continue;
+                            const chip = document.createElement('span');
+                            chip.className = 'chip';
+                            const name = document.createElement('span');
+                            name.textContent = label;
+                            const number = document.createElement('b');
+                            number.textContent = String(value);
+                            chip.append(name, number);
+                            summary.append(chip);
+                        }
+                        summary.hidden = false;
+                    } else {
+                        summary.hidden = true;
+                    }
+                }
+
+                if (!rows.length) {
+                    const empty = document.createElement('div');
+                    empty.className = 'empty-state';
+                    const title = document.createElement('b');
+                    title.textContent = 'Заявок пока нет';
+                    const text = document.createElement('span');
+                    text.textContent = 'Как только вы подадите заявку в Discord, она появится здесь со статусом и решением офицера.';
+                    empty.append(title, text);
+                    list.append(empty);
+                    return;
+                }
+
+                for (const item of rows) {
+                    const row = document.createElement('div');
+                    row.className = 'app-row';
+
+                    const status = statusMap[item.status] || { label: item.status || 'Заявка', tone: 'st-wait' };
+                    const badge = document.createElement('span');
+                    badge.className = `status ${status.tone}`;
+                    const dot = document.createElement('i');
+                    badge.append(dot, document.createTextNode(status.label));
+
+                    const main = document.createElement('div');
+                    main.className = 'app-main';
+                    const title = document.createElement('b');
+                    title.textContent = item.regiment ? `Полк ${item.regiment}` : 'Заявка в полк';
+                    const sub = document.createElement('span');
+                    const date = item.decidedAt || item.createdAt;
+                    const bits = [];
+                    if (date) bits.push(item.decidedAt ? `Решение: ${formatDateTime(date)}` : `Подана: ${formatDateTime(date)}`);
+                    if (item.gameNick) bits.push(`Ник: ${item.gameNick}`);
+                    if (item.reason) bits.push(`Причина: ${item.reason}`);
+                    sub.textContent = bits.join(' · ') || 'Данные заявки';
+                    main.append(title, sub);
+
+                    let link = null;
+                    if (item.transcriptUrl) {
+                        link = document.createElement('a');
+                        link.className = 'app-link';
+                        link.href = item.transcriptUrl;
+                        link.target = '_blank';
+                        link.rel = 'noopener';
+                        link.textContent = 'Транскрипт →';
+                    } else if (item.channelUrl) {
+                        link = document.createElement('a');
+                        link.className = 'app-link';
+                        link.href = item.channelUrl;
+                        link.target = '_blank';
+                        link.rel = 'noopener';
+                        link.textContent = 'Открыть тикет →';
+                    }
+
+                    row.append(badge, main);
+                    if (link) row.append(link);
+                    list.append(row);
+                }
+            };
+
+            const renderMember = (data) => {
+                const user = data.user || {};
+                const member = data.member || {};
+                const guild = data.guild || {};
+                const applications = data.applications || [];
+                const pending = data.pendingTickets || [];
+
+                baseIdentity(user);
+
+                const chips = $('identityChips');
+                if (chips) {
+                    chips.replaceChildren();
+                    const statusChip = document.createElement('span');
+                    statusChip.className = 'chip chip-live';
+                    statusChip.textContent = 'В полке';
+                    chips.append(statusChip);
+
+                    if (member.regiment) {
+                        const regimentChip = document.createElement('span');
+                        regimentChip.className = 'chip chip-red';
+                        regimentChip.textContent = member.regiment;
+                        chips.append(regimentChip);
+                    }
+                    if (member.nextSeason) {
+                        const nextChip = document.createElement('span');
+                        nextChip.className = 'chip chip-officer';
+                        nextChip.textContent = 'След. сезон';
+                        chips.append(nextChip);
+                    }
+                    if (member.isOfficer) {
+                        const officerChip = document.createElement('span');
+                        officerChip.className = 'chip chip-officer';
+                        officerChip.textContent = 'Офицер';
+                        chips.append(officerChip);
+                    }
+                    if (member.voiceChannel) {
+                        const voiceChip = document.createElement('a');
+                        voiceChip.className = 'chip chip-live';
+                        voiceChip.href = member.voiceChannel.url;
+                        voiceChip.target = '_blank';
+                        voiceChip.rel = 'noopener';
+                        voiceChip.textContent = `В голосовом: ${member.voiceChannel.name}`;
+                        chips.append(voiceChip);
+                    }
+                }
+
+                const statusEl = $('statusChip');
+                if (statusEl) {
+                    statusEl.className = 'chip chip-live';
+                    statusEl.replaceChildren();
+                    const dot = document.createElement('span');
+                    dot.className = 'pulse';
+                    dot.setAttribute('aria-hidden', 'true');
+                    statusEl.append(dot, document.createTextNode(member.regiment ? 'В полке' : 'На сервере'));
+                }
+
+                setText('statRegiment', member.regiment || 'Не назначен');
+                setText('statRegimentHint', member.regiment
+                    ? (member.regimentSource === 'application' ? 'по принятой заявке' : 'полк по роли')
+                    : 'роль полка не выдана');
+                setText('statRole', member.isOfficer ? 'Офицер' : 'Участник');
+                setText('statRoleHint', member.officerRoles?.length
+                    ? member.officerRoles.slice(0, 2).join(' · ')
+                    : (member.nextSeason ? 'следующий сезон' : 'состав полка'));
+                setText('statJoined', formatDate(member.joinedAt));
+                setText('statApps', String(Number(data.applicationsTotal) || (applications.length + pending.length)));
+
+                renderRoles(member.roles || []);
+                renderApplications(data);
+
+                setText('guildName', guild.name || '85squadron');
+                const peopleCount = Number(guild.humanCount) > 0 ? Number(guild.humanCount) : Number(guild.memberCount) || 0;
+                setText('guildMembers', peopleCount ? numberFmt.format(peopleCount) : '—');
+
+                const meta = $('cabMeta');
+                if (meta) {
+                    setText('metaGuild', guild.name || '—');
+                    setText('metaMembers', peopleCount ? numberFmt.format(peopleCount) : '—');
+                    setText('metaApps', String(Number(data.applicationsTotal) || 0));
+                    meta.hidden = false;
+                }
+
+                const guildIcon = $('guildIcon');
+                const guildFallback = $('guildFallback');
+                if (guildIcon && guild.iconUrl) {
+                    guildIcon.src = guild.iconUrl;
+                    guildIcon.alt = guild.name || '85squadron';
+                    guildIcon.hidden = false;
+                    if (guildFallback) guildFallback.hidden = true;
+                    guildIcon.addEventListener('error', () => {
+                        guildIcon.hidden = true;
+                        if (guildFallback) guildFallback.hidden = false;
+                    }, { once: true });
+                }
+
+                if (data.links?.ticketChannel) {
+                    const link = $('linkTickets');
+                    if (link) link.href = data.links.ticketChannel;
+                }
+                const panelLink = $('linkPanel');
+                if (panelLink) panelLink.hidden = !member.isOfficer;
+
+                setText('accountName', user.username ? `@${user.username}` : 'Discord');
+                setText('accountId', user.id || '—');
+                setText('accountRegiment', member.regiment || 'Не назначен');
+                setText('accountRoles', String(member.roleCount ?? (member.roles || []).length));
+
+                $('loading')?.setAttribute('hidden', '');
+                $('gate')?.setAttribute('hidden', '');
+                $('errorState')?.setAttribute('hidden', '');
+                $('cabinet')?.removeAttribute('hidden');
+            };
+
+            const renderGate = (data) => {
+                const user = data.user || {};
+                baseIdentity(user);
+                avatarPair($('gateAvatar'), $('gateFallback'), user);
+                setText('gateName', user.displayName || user.username || 'Discord');
+                setText('gateTag', user.username ? `@${user.username} · аккаунт подтверждён` : 'аккаунт подтверждён');
+                if (data.invite) {
+                    const invite = $('gateInvite');
+                    if (invite) invite.href = data.invite;
+                }
+                $('identityChips')?.replaceChildren();
+                renderRoles([]);
+                setText('statRegiment', 'Нет');
+                setText('statRegimentHint', 'сначала в Discord');
+                setText('statRole', 'Гость');
+                setText('statRoleHint', 'не в полке');
+                setText('statJoined', '—');
+                setText('statApps', '0');
+
+                const statusEl = $('statusChip');
+                if (statusEl) {
+                    statusEl.className = 'chip';
+                    statusEl.textContent = 'Не в полке';
+                }
+
+                $('loading')?.setAttribute('hidden', '');
+                $('cabinet')?.setAttribute('hidden', '');
+                $('errorState')?.setAttribute('hidden', '');
+                $('gate')?.removeAttribute('hidden');
+            };
+
+            const showError = (message) => {
+                setText('errorText', message || 'Discord не ответил вовремя. Попробуйте обновить страницу или войти заново.');
+                $('loading')?.setAttribute('hidden', '');
+                $('gate')?.setAttribute('hidden', '');
+                $('cabinet')?.setAttribute('hidden', '');
+                $('errorState')?.removeAttribute('hidden');
+            };
+
+            const load = async () => {
+                $('loading')?.removeAttribute('hidden');
+                $('errorState')?.setAttribute('hidden', '');
+                $('gate')?.setAttribute('hidden', '');
+                $('cabinet')?.setAttribute('hidden', '');
+
+                try {
+                    const response = await fetch('/api/members/me', {
+                        credentials: 'same-origin',
+                        headers: { Accept: 'application/json' },
+                    });
+
+                    if (response.status === 401) {
+                        window.location.replace('/auth/discord?next=%2Fmembers');
+                        return;
+                    }
+
+                    let data = null;
+                    try {
+                        data = await response.json();
+                    } catch {
+                        data = null;
+                    }
+
+                    if (response.status === 403 && data?.error === 'not_member') {
+                        renderGate(data);
+                        return;
+                    }
+
+                    if (!response.ok || !data?.ok) {
+                        showError(data?.error === 'guild_unavailable'
+                            ? 'Бот не видит Discord-сервер полка. Попробуйте позже.'
+                            : 'Не удалось получить данные кабинета.');
+                        return;
+                    }
+
+                    renderMember(data);
+                } catch {
+                    showError('Сеть недоступна. Проверьте подключение и попробуйте снова.');
+                }
+            };
+
+            $('retryBtn')?.addEventListener('click', load);
+            load();
+        })();
+    </script>
+    <script src="/assets/assistant.js?v=20261127x"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haki — аватар и баннер</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 30% 20%, #122019 0, #070b0a 45%, #030505 100%);
+    color: #eef8f2;
+    font-family: Bahnschrift, "Segoe UI", Arial, sans-serif;
+    padding: 40px clamp(20px, 5vw, 80px) 80px;
+  }
+  .head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #52e39a; box-shadow: 0 0 20px #52e39a; }
+  h1 { font-size: clamp(26px, 3vw, 44px); margin: 0; letter-spacing: .06em; }
+  .sub { color: rgba(226,235,230,.55); margin: 4px 0 34px; font-size: 15px; letter-spacing: .08em; }
+  .grid { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .card {
+    background: rgba(8, 13, 12, .78);
+    border: 1px solid rgba(82, 227, 154, .22);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.45);
+  }
+  .card h2 { margin: 0 0 4px; font-size: 13px; letter-spacing: .16em; color: #52e39a; font-weight: 600; }
+  .card p { margin: 0 0 14px; color: rgba(226,235,230,.42); font-size: 12px; letter-spacing: .06em; }
+  .avatar { width: 100%; border-radius: 50%; display: block; box-shadow: 0 0 60px rgba(82,227,154,.12); }
+  .banner { width: 100%; border-radius: 12px; display: block; }
+  .small { margin-top: 18px; }
+  .small img { width: 100%; border-radius: 10px; display: block; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .pill { font-size: 11px; letter-spacing: .1em; padding: 7px 10px; border: 1px solid rgba(82,227,154,.24); border-radius: 999px; color: rgba(226,235,230,.62); }
+  .pill b { color: #ffc45c; font-weight: 700; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div class="head"><span class="dot"></span><h1>HAKI — БОЕВОЙ АДЪЮТАНТ</h1></div>
+  <p class="sub">Новый аватар 2048×2048 и баннер 2560×1440 · превью в размере Discord 960×540</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>АВАТАР</h2>
+      <p>2048 × 2048 · PNG / JPG</p>
+      <img class="avatar" src="haki-avatar-2048.png" alt="Haki avatar">
+      <div class="meta">
+        <span class="pill"><b>2K</b> SOURCE</span>
+        <span class="pill">PNG 3.9 MB</span>
+        <span class="pill">JPG 0.4 MB</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>БАННЕР</h2>
+      <p>2560 × 1440 · PNG / JPG</p>
+      <img class="banner" src="haki-banner-2560x1440.png" alt="Haki banner">
+      <div class="meta">
+        <span class="pill"><b>2K</b> SOURCE</span>
+        <span class="pill">PNG 3.9 MB</span>
+        <span class="pill">JPG 0.4 MB</span>
+      </div>
+      <div class="small">
+        <h2>ПРЕВЬЮ DISCORD</h2>
+        <p>960 × 540 · как это увидят в профиле</p>
+        <img src="haki-banner-960x540.jpg" alt="Haki banner Discord preview">
+      </div>
+    </div>
+  </div>
+</body>
+</html>

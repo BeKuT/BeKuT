@@ -1,0 +1,34 @@
+{
+  "id": "1570120895589253160-1794416552143",
+  "status": "accepted",
+  "gameNick": "M0NL0RD",
+  "gameId": "96639260",
+  "clan": "85cm (╖85cm╖)",
+  "form": {
+    "gameId": "96639260",
+    "name": "Пидор",
+    "age": 23,
+    "specializations": [
+      "Танкист"
+    ],
+    "regiment": "85mm"
+  },
+  "applicant": {
+    "id": "788438229912649768",
+    "tag": "bekud"
+  },
+  "officer": {
+    "id": "322403641698811904",
+    "tag": "monlord"
+  },
+  "reason": null,
+  "guildId": "1320570304015110214",
+  "guildName": "Бекут",
+  "channelId": "1570120895589253160",
+  "channelName": "ticket│bekud",
+  "transcriptId": "3d707f16bbd45d99-mwcda8y7",
+  "transcriptUrl": "http://192.168.100.9:3000/transcript/3d707f16bbd45d99-mwcda8y7",
+  "createdAt": 1794416393037,
+  "decidedAt": 1794416552143,
+  "messages": 5
+}

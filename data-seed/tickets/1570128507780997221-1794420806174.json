@@ -1,0 +1,36 @@
+{
+  "id": "1570128507780997221-1794420806174",
+  "status": "rejected",
+  "gameNick": "M0NL0RD",
+  "gameId": "96639260",
+  "clan": "85cm (╖85cm╖)",
+  "form": {
+    "gameId": "96639260",
+    "name": "fff",
+    "age": 24,
+    "specializations": [
+      "Танкист"
+    ],
+    "regiment": "85cm"
+  },
+  "applicant": {
+    "id": "788438229912649768",
+    "tag": "bekud"
+  },
+  "officer": {
+    "id": "788438229912649768",
+    "tag": "bekud"
+  },
+  "reason": "Даун",
+  "guildId": "1320570304015110214",
+  "guildName": "Бекут",
+  "channelId": "1570128507780997221",
+  "channelName": "85cm--m0nl0rd",
+  "transcriptId": "a75c41a8c0b080ee-mwcftfcf",
+  "transcriptUrl": "http://192.168.100.9:3000/transcript/a75c41a8c0b080ee-mwcftfcf",
+  "createdAt": 1794418207881,
+  "decidedAt": 1794420806174,
+  "messages": 4,
+  "assignedRoleId": null,
+  "roleError": null
+}

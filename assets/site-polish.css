@@ -1,0 +1,112 @@
+/* Visual polish for the embedded 85squadron home page. */
+
+#root ::selection {
+    background: rgba(var(--acc-rgb, 255, 45, 63), .34);
+    color: var(--tx, #f4f5f6);
+}
+
+#root :where(a, button, input, select, textarea, summary, [role="button"]):focus-visible {
+    outline: 2px solid var(--acc, #ff2d3f);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 4px rgba(var(--acc-rgb, 255, 45, 63), .16);
+}
+
+#root .hero h1 {
+    text-shadow: 0 12px 38px rgba(0, 0, 0, .3);
+}
+
+#root .landing h1 em,
+#root .landing h2 span,
+#root .landing h2 em {
+    color: #d9dde1;
+    background: linear-gradient(105deg, #f2f4f6 0%, #c9cdd1 52%, #ff8f98 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, .2));
+}
+
+#root .hero .kick {
+    color: rgba(220, 224, 228, .68) !important;
+}
+
+#root .hero .tag span {
+    color: rgba(231, 234, 237, .84) !important;
+}
+
+#root .landing .lead {
+    color: rgba(218, 222, 226, .86) !important;
+}
+
+#root .landing section[id] {
+    scroll-margin-top: 76px;
+}
+
+#root .landing .section-head p,
+#root .landing .card p {
+    color: rgba(218, 222, 226, .8);
+}
+
+#root .hp-card {
+    --team-rgb: 255, 45, 63;
+    background:
+        radial-gradient(120% 110% at 100% 0%, rgba(var(--team-rgb), .1), transparent 56%),
+        linear-gradient(150deg,
+            color-mix(in srgb, var(--site-surface, #101113) 96%, #fff 4%),
+            var(--site-surface, #070809)) !important;
+    border-color: rgba(var(--team-rgb), .24) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .08),
+        0 22px 56px rgba(0, 0, 0, .42),
+        0 0 58px -38px rgba(var(--team-rgb), .9) !important;
+    backdrop-filter: blur(10px) saturate(120%);
+}
+
+#root .hp-card.cm {
+    --team-rgb: 59, 130, 246;
+}
+
+#root main .card:not(.hp-card) {
+    background:
+        linear-gradient(150deg, rgba(var(--acc-rgb, 255, 45, 63), .035), rgba(255, 255, 255, .012)),
+        var(--site-surface, transparent);
+    border-color: rgba(255, 255, 255, .11);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+#root main .card:not(.hp-card):hover {
+    border-color: color-mix(in srgb, var(--acc, #ff2d3f) 36%, rgba(255, 255, 255, .12));
+}
+
+html.compact-ui #root .hp-card {
+    padding: 15px 17px;
+    border-radius: 18px;
+}
+
+html.compact-ui #root main .card:not(.hp-card) {
+    padding: 22px;
+}
+
+html.compact-ui #root main .card.sq {
+    padding: 28px;
+}
+
+html.reduce-motion #root *,
+html.reduce-motion #root *::before,
+html.reduce-motion #root *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #root *,
+    #root *::before,
+    #root *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

@@ -1,0 +1,35 @@
+{
+  "lineups": {
+    "en": {"title": "Squadron Battle Lineups — 85squadron", "description": "Find War Thunder squadron battle lineups from the top 800 squadrons: map, opponent, vehicles and player points."},
+    "uk": {"title": "Склади полкових боїв — 85squadron", "description": "Пошук складів полкових боїв War Thunder серед топ-800 полків: карта, суперник, техніка гравців та очки."},
+    "de": {"title": "Staffelgefecht-Aufstellungen — 85squadron", "description": "Finde Aufstellungen von War-Thunder-Staffelgefechten aus den Top-800-Regimentern: Karte, Gegner, Fahrzeuge und Punkte."},
+    "fr": {"title": "Compositions de batailles d'escadrille — 85squadron", "description": "Trouvez les compositions des batailles d'escadrille de War Thunder parmi les 800 meilleurs régiments : carte, adversaire, véhicules et points."},
+    "es": {"title": "Alineaciones de batallas de escuadrón — 85squadron", "description": "Busca alineaciones de batallas de escuadrón de War Thunder entre los 800 mejores regimientos: mapa, rival, vehículos y puntos."},
+    "it": {"title": "Formazioni delle battaglie di squadriglia — 85squadron", "description": "Trova le formazioni delle battaglie di squadriglia di War Thunder tra i 800 reggimenti migliori: mappa, avversario, veicoli e punti."},
+    "pl": {"title": "Składy bitew eskadry — 85squadron", "description": "Wyszukaj składy bitew eskadry War Thunder wśród 800 najlepszych pułków: mapa, przeciwnik, pojazdy i punkty."},
+    "tr": {"title": "Filo Savaşı Kadroları — 85squadron", "description": "İlk 800 alay arasından War Thunder filo savaşı kadrolarını bulun: harita, rakip, araçlar ve puanlar."},
+    "zh-CN": {"title": "中队战阵容 — 85squadron", "description": "在前 800 个联队中查找战争雷霆中队战阵容：地图、对手、载具和玩家得分。"}
+  },
+  "members": {
+    "en": {"title": "85squadron — Member Area", "description": "Your 85squadron member area: status, roles and application history."},
+    "uk": {"title": "85squadron — Особистий кабінет", "description": "Ваш особистий кабінет 85squadron: статус, ролі та історія заявок."},
+    "de": {"title": "85squadron — Mitgliederbereich", "description": "Dein 85squadron-Mitgliederbereich: Status, Rollen und Bewerbungsverlauf."},
+    "fr": {"title": "85squadron — Espace membre", "description": "Votre espace membre 85squadron : statut, rôles et historique des candidatures."},
+    "es": {"title": "85squadron — Área de miembros", "description": "Tu área de miembro de 85squadron: estado, roles e historial de solicitudes."},
+    "it": {"title": "85squadron — Area membri", "description": "La tua area membro di 85squadron: stato, ruoli e cronologia delle domande."},
+    "pl": {"title": "85squadron — Strefa członka", "description": "Twoja strefa członka 85squadron: status, role i historia zgłoszeń."},
+    "tr": {"title": "85squadron — Üye Alanı", "description": "85squadron üye alanınız: durum, roller ve başvuru geçmişi."},
+    "zh-CN": {"title": "85squadron — 成员中心", "description": "你的 85squadron 成员中心：状态、角色和申请记录。"}
+  },
+  "dashboard": {
+    "en": {"title": "85squadron — Control Panel", "description": "85squadron bot and server control panel: commands, tickets, roles and moderation."},
+    "uk": {"title": "85squadron — Панель керування", "description": "Панель керування ботом і сервером 85squadron: команди, тікети, ролі та модерація."},
+    "de": {"title": "85squadron — Verwaltung", "description": "Verwaltung für Bot und Server von 85squadron: Befehle, Tickets, Rollen und Moderation."},
+    "fr": {"title": "85squadron — Panneau de contrôle", "description": "Panneau de contrôle du bot et du serveur 85squadron : commandes, tickets, rôles et modération."},
+    "es": {"title": "85squadron — Panel de control", "description": "Panel de control del bot y del servidor de 85squadron: comandos, tickets, roles y moderación."},
+    "it": {"title": "85squadron — Pannello di controllo", "description": "Pannello di controllo del bot e del server 85squadron: comandi, ticket, ruoli e moderazione."},
+    "pl": {"title": "85squadron — Panel sterowania", "description": "Panel sterowania botem i serwerem 85squadron: komendy, tickety, role i moderacja."},
+    "tr": {"title": "85squadron — Kontrol Paneli", "description": "85squadron bot ve sunucu kontrol paneli: komutlar, talepler, roller ve moderasyon."},
+    "zh-CN": {"title": "85squadron — 管理面板", "description": "85squadron 机器人与服务器管理面板：命令、工单、角色与社区管理。"}
+  }
+}

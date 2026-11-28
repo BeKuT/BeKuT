@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="ru" data-bg="default" data-appearance="manual">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#070506">
+    <meta name="color-scheme" content="only dark">
+    <title>Составы полковых боёв — 85squadron</title>
+    <meta name="description" content="Поиск составов полковых боёв War Thunder по топ-800 полков: карта, соперник, техника игроков и очки.">
+
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=20261130b">
+    <link rel="shortcut icon" href="/favicon.ico?v=20261130b">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261130b">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=Unbounded:wght@500..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/lineups.css?v=20261128c">
+    <script src="/assets/site-i18n-dicts.js?v=20261129j"></script>
+    <script src="/assets/site-i18n.js?v=20261129j"></script>
+    <script src="/assets/appearance.js?v=20261129a"></script>
+</head>
+<body>
+    <div class="bg" aria-hidden="true">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+        <span class="blob b3"></span>
+        <span class="blob b4"></span>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="ln-top">
+        <div class="ln-top-inner">
+            <a class="ln-brand" href="/" aria-label="85squadron — на главную">
+                <span class="ln-brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20 6v6.4c0 4.7-3.2 8.1-8 9.6-4.8-1.5-8-4.9-8-9.6V6z"/><path d="M8.7 12.1 11 14.4l4.4-4.5"/></svg>
+                </span>
+                <span class="ln-brand-text"><b>85squadron</b><small>полк War Thunder</small></span>
+            </a>
+            <nav class="ln-nav" aria-label="Разделы сайта">
+                <a href="/">Главная</a>
+                <a href="/#about">О полке</a>
+                <a class="active" href="/lineups" aria-current="page">Составы</a>
+                <a href="/members">Личный кабинет</a>
+                <a class="ln-top-join" href="https://discord.gg/7Ynj5DxDT" target="_blank" rel="noopener">Вступить</a>
+            </nav>
+            <button class="ln-menu-toggle" id="lineupMenuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="lineupMobileMenu">
+                <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+            </button>
+            <button class="ln-settings" id="lineupSettings" type="button" aria-label="Настройки оформления" title="Настройки оформления">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg>
+            </button>
+        </div>
+        <nav class="ln-mobile-menu" id="lineupMobileMenu" aria-label="Мобильная навигация" hidden>
+            <a href="/">Главная</a>
+            <a href="/#about">О полке</a>
+            <a href="/lineups" aria-current="page">Составы полковых боёв</a>
+            <a href="/members">Личный кабинет</a>
+            <a class="ln-mobile-join" href="https://discord.gg/7Ynj5DxDT" target="_blank" rel="noopener">Вступить в полк</a>
+        </nav>
+    </header>
+
+    <main class="ln-wrap">
+        <section class="ln-hero" id="lineupsHero" aria-labelledby="pageTitle">
+            <span class="ln-kicker"><i aria-hidden="true"></i> Полковые бои · топ-800</span>
+            <h1 id="pageTitle">Составы <em>полковых боёв</em></h1>
+            <p class="ln-lead">Найдите полк в рейтинге War Thunder и посмотрите, кто и на какой технике играл в последних полковых боях: карта, соперник, результат и очки каждого игрока.</p>
+
+            <div class="ln-search" id="searchBox">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+                <input id="clanSearch" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Тег или название полка — например, Nrst" aria-label="Поиск полка по тегу или названию">
+                <kbd aria-hidden="true">/</kbd>
+                <button class="ln-search-clear" id="searchClear" type="button" aria-label="Очистить поиск">×</button>
+            </div>
+
+            <div class="ln-stats" aria-live="polite">
+                <span class="ln-stat"><b id="statClans">—</b> полков в рейтинге</span>
+                <span class="ln-stat"><b id="statLineups">—</b> с составами</span>
+                <span class="ln-stat hide-xs" id="statUpdatedWrap"><span class="ln-live" aria-hidden="true"></span><b id="statUpdated">загрузка</b></span>
+                <span class="ln-stat ln-auto-refresh hide-xs" id="autoRefreshStatus" aria-live="off" title="Проверка новых данных раз в минуту; скорость обновления источников зависит от их кэша.">
+                    <span class="ln-live" aria-hidden="true"></span>
+                    <b id="autoRefreshText">автообновление через 1:00</b>
+                </span>
+            </div>
+        </section>
+
+        <section id="clanListView" aria-labelledby="listTitle">
+            <h2 class="ln-sr-only" id="listTitle">Полки</h2>
+            <div class="ln-toolbar">
+                <div class="ln-filter" id="lineupFilter">
+                    <button class="ln-filter-toggle" id="filterToggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="filterMenu">
+                        <svg class="ln-filter-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+                        <span id="filterLabel">Фильтры</span>
+                        <span class="ln-filter-count" id="filterCount" hidden></span>
+                        <svg class="ln-filter-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="ln-filter-menu" id="filterMenu" role="menu" aria-label="Фильтры полков" hidden>
+                        <button class="ln-filter-opt on" type="button" role="menuitemcheckbox" aria-checked="true" data-filter="all">
+                            <span class="ln-filter-check" aria-hidden="true"></span>
+                            <span class="ln-filter-text"><b>Все полки</b><small>Сбросить выбранные фильтры</small></span>
+                            <span class="ln-filter-num" data-count="all">—</span>
+                        </button>
+                        <button class="ln-filter-opt" type="button" role="menuitemcheckbox" aria-checked="false" data-filter="lineups">
+                            <span class="ln-filter-check" aria-hidden="true"></span>
+                            <span class="ln-filter-text"><b>С составами</b><small>Есть разобранные полковые бои</small></span>
+                            <span class="ln-filter-num" data-count="lineups">—</span>
+                        </button>
+                        <button class="ln-filter-opt" type="button" role="menuitemcheckbox" aria-checked="false" data-filter="recent">
+                            <span class="ln-filter-check" aria-hidden="true"></span>
+                            <span class="ln-filter-text"><b>Самые свежие</b><small>Сначала недавно игравшие</small></span>
+                            <span class="ln-filter-num" data-count="recent">—</span>
+                        </button>
+                        <button class="ln-filter-opt" type="button" role="menuitemcheckbox" aria-checked="false" data-filter="today">
+                            <span class="ln-filter-check" aria-hidden="true"></span>
+                            <span class="ln-filter-text"><b>За сегодня</b><small>Составы за текущий день</small></span>
+                            <span class="ln-filter-num" data-count="today">—</span>
+                        </button>
+                        <button class="ln-filter-opt" type="button" role="menuitemcheckbox" aria-checked="false" data-filter="morning">
+                            <span class="ln-filter-check" aria-hidden="true"></span>
+                            <span class="ln-filter-text"><b>Утренние ПБ</b><small>Сессия 04:00–10:00 МСК</small></span>
+                            <span class="ln-filter-num" data-count="morning">—</span>
+                        </button>
+                        <button class="ln-filter-opt" type="button" role="menuitemcheckbox" aria-checked="false" data-filter="evening">
+                            <span class="ln-filter-check" aria-hidden="true"></span>
+                            <span class="ln-filter-text"><b>Вечерние ПБ</b><small>Сессия 17:00–01:00 МСК</small></span>
+                            <span class="ln-filter-num" data-count="evening">—</span>
+                        </button>
+                        <div class="ln-filter-foot">
+                            <span class="ln-filter-hint">Можно выбрать несколько · условия совмещаются</span>
+                            <button class="ln-filter-reset" id="filterReset" type="button" role="menuitem" hidden>Сбросить</button>
+                        </div>
+                    </div>
+                </div>
+                <span class="ln-toolbar-note" id="listNote">Загружаем рейтинг…</span>
+            </div>
+
+            <div id="clanList" class="ln-clans" aria-live="polite" aria-busy="true">
+                <div class="ln-skel"></div><div class="ln-skel"></div><div class="ln-skel"></div><div class="ln-skel"></div>
+            </div>
+
+            <div id="listEmpty" class="ln-empty" hidden>
+                <div class="ln-empty-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+                </div>
+                <h3>Полк не найден</h3>
+                <p>Проверьте тег или название. В рейтинге участвуют полки из топ-800.</p>
+                <button class="ln-more" id="resetSearch" type="button">Сбросить поиск</button>
+            </div>
+
+            <button id="loadMore" class="ln-more" type="button" hidden>Показать ещё</button>
+        </section>
+
+        <section id="clanDetailView" class="ln-detail" aria-live="polite" hidden></section>
+    </main>
+
+    <footer class="ln-footer">
+        <span>85squadron</span>
+        <span class="ln-footer-sep">·</span>
+        <a href="/">На главную</a>
+        <span class="ln-footer-sep">·</span>
+        <a href="/members">Личный кабинет</a>
+        <span class="ln-footer-sep">·</span>
+        <span>Данные: открытая таблица полков War Thunder</span>
+    </footer>
+
+    <noscript>
+        <div class="ln-wrap">
+            <div class="ln-empty">
+                <h3>Нужен JavaScript</h3>
+                <p>Для поиска полков и просмотра составов включите JavaScript в браузере.</p>
+            </div>
+        </div>
+    </noscript>
+
+    <script src="/assets/lineups.js?v=20261128e" defer></script>
+    <script src="/assets/assistant.js?v=20261129k" defer></script>
+</body>
+</html>

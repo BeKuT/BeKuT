@@ -1,0 +1,36 @@
+{
+  "id": "1570119835344445546-1794416256375",
+  "status": "accepted",
+  "gameNick": "M0NL0RD",
+  "gameId": "96639260",
+  "clan": "85cm (╖85cm╖)",
+  "form": {
+    "gameId": "96639260",
+    "name": "Хуесос",
+    "age": 25,
+    "specializations": [
+      "Пилот",
+      "Танкист",
+      "Зенитчик"
+    ],
+    "regiment": "85cm"
+  },
+  "applicant": {
+    "id": "788438229912649768",
+    "tag": "bekud"
+  },
+  "officer": {
+    "id": "788438229912649768",
+    "tag": "bekud"
+  },
+  "reason": null,
+  "guildId": "1320570304015110214",
+  "guildName": "Бекут",
+  "channelId": "1570119835344445546",
+  "channelName": "ticket│bekud",
+  "transcriptId": "b0ff065e8d4a3eac-mwcd3wpo",
+  "transcriptUrl": "http://192.168.100.9:3000/transcript/b0ff065e8d4a3eac-mwcd3wpo",
+  "createdAt": 1794416140311,
+  "decidedAt": 1794416256375,
+  "messages": 6
+}
